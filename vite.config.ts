@@ -1,7 +1,11 @@
 import { defineConfig } from "@vizejs/vite-plugin/vite-plus";
 
 // content mappers は tsconfig.tsrs.json に分離している (Oxlint の type aware lint が読めないため)
-const typecheck = "tsrs --fast --runExternalCode --noEmit -p tsconfig.tsrs.json";
+// tsconfig.core.json は lib から DOM を外し、src/core が DOM に依存していないことを検査する
+const typecheck = [
+  "tsrs --fast --runExternalCode --noEmit -p tsconfig.tsrs.json",
+  "tsrs --fast --noEmit -p tsconfig.core.json",
+].join(" && ");
 
 export default defineConfig({
   fmt: {},
@@ -39,6 +43,41 @@ export default defineConfig({
       "typescript/prefer-nullish-coalescing": "error",
       "typescript/prefer-readonly": "error",
     },
+    // 層の境界 (docs/architecture.md を参照)
+    overrides: [
+      {
+        files: ["src/core/**"],
+        rules: {
+          "no-restricted-imports": [
+            "error",
+            {
+              patterns: [
+                {
+                  group: ["vue", "vue/*", "@vue/*", "node:*", "**/game/**", "**/ui/**"],
+                  message: "src/core は Vue、Node.js、他の層に依存しない。",
+                },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        files: ["src/ui/**"],
+        rules: {
+          "no-restricted-imports": [
+            "error",
+            {
+              patterns: [
+                {
+                  group: ["**/core/**", "**/game/**"],
+                  message: "src/ui はゲームを知らない汎用部品にする。",
+                },
+              ],
+            },
+          ],
+        },
+      },
+    ],
     options: { typeAware: true, denyWarnings: true },
   },
   // コミット時はステージ分に限らず全ファイルを整形する (関数形式だとファイル名が渡されない)
