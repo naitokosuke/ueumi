@@ -4,6 +4,8 @@
 
 [上海 (ゲーム) - Wikipedia](<https://ja.wikipedia.org/wiki/上海_(ゲーム)>)
 
+[Shanghai 2 - Dragon's Eye - Internet Archive](https://archive.org/details/win3_Shang2DE)
+
 ## 学習の目的
 
 - 形式手法によるゲームのモデリング
