@@ -1,0 +1,8 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "[vue]": {
+    "editor.defaultFormatter": "ubugeeei.vize",
+    "editor.formatOnSave": true
+  }
+}
