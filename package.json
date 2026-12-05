@@ -10,22 +10,22 @@
     "prepare": "vp config --hooks --no-agent"
   },
   "dependencies": {
-    "vue": "^3.6.0-rc.16"
+    "vue": "^3.6.0-rc.17"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "@vizejs/vite-plugin": "^0.815.0",
-    "tsrs": "7.1.0-beta.tsrs5",
+    "@types/node": "^26.6.11",
+    "@vizejs/vite-plugin": "^0.827.0",
+    "tsrs": "7.1.0-beta.tsrs7",
     "typescript": "~7.1.0-beta",
     "typescript-native": "npm:typescript@7.1.0-beta",
     "vite": "catalog:",
     "vite-plus": "catalog:",
-    "vize": "^0.815.0"
+    "vize": "^0.827.0"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.23.0",
+      "version": "12.26.0",
       "onFail": "download"
     }
   }
