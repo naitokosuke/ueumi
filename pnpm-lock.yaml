@@ -183,15 +183,11 @@ settings:
 
 catalogs:
   default:
-    vite:
-      specifier: npm:@voidzero-dev/vite-plus-core@8.4.5000
-      version: 8.4.5000
     vite-plus:
       specifier: 1.12.0
       version: 1.12.0
 
-overrides:
-  vite@*: npm:@voidzero-dev/vite-plus-core@8.4.5000
+packageExtensionsChecksum: sha256-w2/MnIhv40gyV8BRDYbKs7PUXLYK/wImjOKGWfMHcyY=
 
 importers:
 
@@ -216,9 +212,6 @@ importers:
       typescript-native:
         specifier: npm:typescript@7.1.2
         version: typescript@7.1.2
-      vite:
-        specifier: 'catalog:'
-        version: '@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(typescript@7.1.2)'
       vite-plus:
         specifier: 'catalog:'
         version: 1.12.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(typescript@7.1.2)
@@ -969,6 +962,8 @@ packages:
       vite: ^7.3.0 || ^8.0.0
       vite-plus: '>=0.2.3'
     peerDependenciesMeta:
+      vite:
+        optional: true
       vite-plus:
         optional: true
 
@@ -2055,9 +2050,9 @@ snapshots:
       jsonc-parser: 3.3.1
       picomatch: 4.0.7
       tinyglobby: 0.2.17
-      vite: '@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(typescript@7.1.2)'
       vize: 0.935.0(vue@3.6.0-rc.21(typescript@7.1.2))
     optionalDependencies:
+      vite: '@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(typescript@7.1.2)'
       vite-plus: 1.12.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(typescript@7.1.2)
     transitivePeerDependencies:
       - '@farmfe/core'
